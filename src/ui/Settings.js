@@ -9,11 +9,13 @@ export class Settings {
   constructor(game, backdrop) {
     this.game = game;
     this.backdrop = backdrop;
-    this.options = {
-      screenShake: true,
-      showHudHints: true,
-      soundEnabled: true,
-    };
+    this.options = this.game.save
+      ? { ...this.game.save.data.settings }
+      : {
+          screenShake: true,
+          showHudHints: true,
+          soundEnabled: true,
+        };
     this.hoveredIndex = -1;
     this.backHovered = false;
     this.backBtn = { x: 520, y: 600, w: 240, h: 46 };
@@ -41,6 +43,9 @@ export class Settings {
         this.hoveredIndex = idx;
         if (this.game.input.wasMousePressed(0)) {
           this.options[row.key] = !this.options[row.key];
+          if (this.game.save) {
+            this.game.save.updateSettings(this.options);
+          }
         }
       }
     });

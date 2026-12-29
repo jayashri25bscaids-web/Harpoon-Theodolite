@@ -1,5 +1,7 @@
 import { Game } from "./Game.js";
 import { GAME_STATES } from "./GameState.js";
+import { SaveManager } from "./SaveManager.js";
+import { LEVELS } from "../levels/LevelData.js";
 import { SkyBackdrop, MainMenu, Tutorial, Settings, Credits, LevelSelect } from "../ui/index.js";
 
 /**
@@ -13,6 +15,9 @@ export function initGame() {
   }
 
   const game = new Game(canvas);
+  game.save = new SaveManager();
+  game.save.syncToLevels(LEVELS);
+
   const backdrop = new SkyBackdrop();
 
   const mainMenu = new MainMenu(game, backdrop);
