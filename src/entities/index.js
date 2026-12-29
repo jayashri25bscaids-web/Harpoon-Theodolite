@@ -2,6 +2,7 @@
  * Entity module exports.
  */
 export { EntityManager } from "./EntityManager.js";
+export { Player, PLAYER_ANIMS } from "./Player.js";
 
 export class Entity {
   constructor(x = 0, y = 0) {
