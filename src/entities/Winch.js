@@ -32,15 +32,15 @@ export class Winch {
         }
       }
 
-      // W/S cable reeling when latched
+      // W/S or Up/Down Arrow cable reeling when latched
       if (this.tether.state === TETHER_STATES.LATCHED) {
-        if (input.isDown(TRACKED_KEYS.UP)) {
+        if (input.isDown(TRACKED_KEYS.UP) || input.isDown(TRACKED_KEYS.ARROW_UP)) {
           this.tether.restLength = Math.max(
             this.minLength,
             this.tether.restLength - this.reelSpeed * dt
           );
         }
-        if (input.isDown(TRACKED_KEYS.DOWN)) {
+        if (input.isDown(TRACKED_KEYS.DOWN) || input.isDown(TRACKED_KEYS.ARROW_DOWN)) {
           this.tether.restLength = Math.min(
             this.maxLength,
             this.tether.restLength + this.reelSpeed * dt

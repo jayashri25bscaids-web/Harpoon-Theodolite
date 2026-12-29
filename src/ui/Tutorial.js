@@ -53,8 +53,8 @@ export class Tutorial {
     ctx.fillText("EXPEDITION TUTORIAL", 640, 150);
 
     const lines = [
-      ["A / D", "Move across sky-island decks"],
-      ["SPACE / W / S", "Jump, climb, or adjust elevation"],
+      ["A / D or ← / →", "Move across sky-island decks"],
+      ["SPACE / W / S or ↑ / ↓", "Jump or reel cable in / out"],
       ["Q / E", "Rotate theodolite survey lens"],
       ["MOUSE AIM + CLICK", "Aim and fire aether harpoon"],
       ["F / G / R", "Interact, grapple-boost, or reset"],

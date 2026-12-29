@@ -9,6 +9,10 @@ export const TRACKED_KEYS = Object.freeze({
   JUMP: "Space",
   UP: "KeyW",
   DOWN: "KeyS",
+  ARROW_LEFT: "ArrowLeft",
+  ARROW_RIGHT: "ArrowRight",
+  ARROW_UP: "ArrowUp",
+  ARROW_DOWN: "ArrowDown",
   ROTATE_CCW: "KeyQ",
   ROTATE_CW: "KeyE",
   ACTION_F: "KeyF",
@@ -151,7 +155,10 @@ export class InputManager {
   }
 
   _onKeyDown(e) {
-    if (e.code === "Space" && !e.repeat) {
+    if (
+      (e.code === "Space" || e.code.startsWith("Arrow")) &&
+      !e.repeat
+    ) {
       e.preventDefault();
     }
     if (!this._keysDown.has(e.code)) {

@@ -91,8 +91,8 @@ export class Player {
     // Horizontal input
     if (input) {
       let moveDir = 0;
-      if (input.isDown(TRACKED_KEYS.LEFT)) moveDir -= 1;
-      if (input.isDown(TRACKED_KEYS.RIGHT)) moveDir += 1;
+      if (input.isDown(TRACKED_KEYS.LEFT) || input.isDown(TRACKED_KEYS.ARROW_LEFT)) moveDir -= 1;
+      if (input.isDown(TRACKED_KEYS.RIGHT) || input.isDown(TRACKED_KEYS.ARROW_RIGHT)) moveDir += 1;
 
       if (moveDir !== 0) {
         this.facing = moveDir;
@@ -103,7 +103,11 @@ export class Player {
       }
 
       // Jump buffering
-      if (input.wasPressed(TRACKED_KEYS.JUMP) || input.wasPressed(TRACKED_KEYS.UP)) {
+      if (
+        input.wasPressed(TRACKED_KEYS.JUMP) ||
+        input.wasPressed(TRACKED_KEYS.UP) ||
+        input.wasPressed(TRACKED_KEYS.ARROW_UP)
+      ) {
         this.jumpBufferTimer = this.jumpBufferDuration;
       }
 
