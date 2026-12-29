@@ -39,3 +39,32 @@ body,
   inset: 0;
   pointer-events: none;
 }
+
+/* Desktop (>= 1280px) */
+@media (min-width: 1280px) {
+  #game-canvas {
+    box-shadow: 0 0 40px rgba(98, 232, 255, 0.12);
+  }
+}
+
+/* Laptop (1024px - 1279px) */
+@media (max-width: 1279px) and (min-width: 1024px) {
+  #app {
+    padding: 8px;
+  }
+}
+
+/* Tablet (768px - 1023px) */
+@media (max-width: 1023px) and (min-width: 768px) {
+  #app {
+    padding: 4px;
+  }
+}
+
+/* Mobile (<= 767px) */
+@media (max-width: 767px) {
+  #app {
+    padding: 0;
+    touch-action: none;
+  }
+}

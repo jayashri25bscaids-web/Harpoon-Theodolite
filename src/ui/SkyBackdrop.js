@@ -6,6 +6,9 @@ import { PALETTE, drawBrassGear, drawGlowOrb } from "./Theme.js";
 export class SkyBackdrop {
   constructor() {
     this.time = 0;
+    this._cachedSkyGrad = null;
+    this._cachedW = 0;
+    this._cachedH = 0;
     this.clouds = [
       { x: 140, y: 130, w: 180, speed: 12, alpha: 0.22, depth: 0.4 },
       { x: 540, y: 95, w: 240, speed: 8, alpha: 0.18, depth: 0.3 },
@@ -48,12 +51,17 @@ export class SkyBackdrop {
   }
 
   render(ctx, width = 1280, height = 720) {
-    // Sky gradient
-    const sky = ctx.createLinearGradient(0, 0, 0, height);
-    sky.addColorStop(0, PALETTE.skyDeep);
-    sky.addColorStop(0.65, "#19365E");
-    sky.addColorStop(1, PALETTE.skyCerulean);
-    ctx.fillStyle = sky;
+    // Cached sky gradient
+    if (!this._cachedSkyGrad || this._cachedW !== width || this._cachedH !== height) {
+      const sky = ctx.createLinearGradient(0, 0, 0, height);
+      sky.addColorStop(0, PALETTE.skyDeep);
+      sky.addColorStop(0.65, "#19365E");
+      sky.addColorStop(1, PALETTE.skyCerulean);
+      this._cachedSkyGrad = sky;
+      this._cachedW = width;
+      this._cachedH = height;
+    }
+    ctx.fillStyle = this._cachedSkyGrad;
     ctx.fillRect(0, 0, width, height);
 
     // Subtle aether horizon glow

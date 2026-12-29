@@ -9,6 +9,16 @@ export class HUD {
     this.warningText = "";
     this.warningTimer = 0;
     this.hintText = "A/D Move • Space Jump • Mouse Aim & Click Harpoon • W/S Reel • Esc Pause";
+    this._diffCache = {
+      timeKey: -1,
+      timeStr: "00:00.0",
+      degKey: "",
+      degStr: "0.0°",
+      windKey: "",
+      windStr: "0 kt →",
+      visKey: -1,
+      visStr: "92%",
+    };
   }
 
   showWarning(text, duration = 2.0) {
@@ -78,10 +88,16 @@ export class HUD {
     ctx.fill();
     ctx.stroke();
 
+    const timeKey = Math.floor(elapsedTime * 10);
+    if (timeKey !== this._diffCache.timeKey) {
+      this._diffCache.timeKey = timeKey;
+      this._diffCache.timeStr = formatTime(elapsedTime);
+    }
+
     ctx.textAlign = "center";
     ctx.font = "bold 18px monospace";
     ctx.fillStyle = PALETTE.cloudMist;
-    ctx.fillText(formatTime(elapsedTime), 640, 35);
+    ctx.fillText(this._diffCache.timeStr, 640, 35);
 
     ctx.font = "15px system-ui, sans-serif";
     for (let i = 0; i < 3; i++) {
@@ -96,18 +112,31 @@ export class HUD {
     ctx.fill();
     ctx.stroke();
 
-    const deg = ((theodoliteAngle * 180) / Math.PI).toFixed(1);
+    const degKey = Math.round((theodoliteAngle * 1800) / Math.PI);
+    if (degKey !== this._diffCache.degKey) {
+      this._diffCache.degKey = degKey;
+      this._diffCache.degStr = `${(degKey / 10).toFixed(1)}°`;
+    }
     const knots = Math.round(Math.abs(windX) * 0.25);
     const windDir = windX >= 0 ? "→" : "←";
-    const visibility = Math.round((1 - fogDensity) * 100);
+    const windKey = `${knots}${windDir}`;
+    if (windKey !== this._diffCache.windKey) {
+      this._diffCache.windKey = windKey;
+      this._diffCache.windStr = `${knots} kt ${windDir}`;
+    }
+    const visKey = Math.round((1 - fogDensity) * 100);
+    if (visKey !== this._diffCache.visKey) {
+      this._diffCache.visKey = visKey;
+      this._diffCache.visStr = `${visKey}%`;
+    }
 
     ctx.textAlign = "left";
     ctx.font = "bold 12px monospace";
     ctx.fillStyle = PALETTE.aetherCyan;
-    ctx.fillText(`ANGLE: ${deg}°`, 976, 34);
+    ctx.fillText(`ANGLE: ${this._diffCache.degStr}`, 976, 34);
     ctx.fillStyle = PALETTE.cloudMist;
-    ctx.fillText(`WIND: ${knots} kt ${windDir}`, 976, 54);
-    ctx.fillText(`VISIBILITY: ${visibility}%`, 976, 74);
+    ctx.fillText(`WIND: ${this._diffCache.windStr}`, 976, 54);
+    ctx.fillText(`VISIBILITY: ${this._diffCache.visStr}`, 976, 74);
 
     // Bottom-left: Tension Meter
     ctx.fillStyle = "rgba(16, 28, 53, 0.72)";
