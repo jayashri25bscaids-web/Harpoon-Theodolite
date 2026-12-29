@@ -1,6 +1,7 @@
 import { GameLoop } from "./GameLoop.js";
 import { Camera } from "./Camera.js";
 import { InputManager } from "./InputManager.js";
+import { GameState, GAME_STATES } from "./GameState.js";
 import { EntityManager } from "../entities/EntityManager.js";
 import { PALETTE } from "../ui/Theme.js";
 
@@ -35,6 +36,9 @@ export class Game {
       camera: this.camera,
     });
     this.entities = new EntityManager();
+    this.state = new GameState({
+      initialState: GAME_STATES.LOADING,
+    });
     this.scene = null;
 
     this.loop = new GameLoop({
@@ -101,6 +105,7 @@ export class Game {
   update(dt) {
     this.camera.update(dt);
     this.input.syncWorldCoords();
+    this.state.update(dt, this);
     if (this.scene && typeof this.scene.update === "function") {
       this.scene.update(dt, this);
     }
@@ -118,6 +123,7 @@ export class Game {
     ctx.fillRect(0, 0, this.logicalWidth, this.logicalHeight);
 
     this.camera.apply(ctx);
+    this.state.render(ctx, alpha, this);
     if (this.scene && typeof this.scene.render === "function") {
       this.scene.render(ctx, alpha, this);
     }
