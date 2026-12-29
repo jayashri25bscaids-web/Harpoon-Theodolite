@@ -17,6 +17,7 @@ export { Settings } from "./Settings.js";
 export { Credits } from "./Credits.js";
 export { LevelSelect } from "./LevelSelect.js";
 export { drawLevelThumbnail } from "./LevelThumbnail.js";
+export { HUD } from "./HUD.js";
 
 export function initUI() {
   // UI initialization will go here
