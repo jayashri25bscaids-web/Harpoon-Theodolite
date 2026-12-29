@@ -63,7 +63,7 @@ export class Level4 extends BaseLevel {
     this.beamSegments = [];
 
     this.beacon = { x: 1160, y: 364, w: 40, h: 56 };
-    this.hud.setHint("Press F near C1/C2/C3 to rotate crystals in 15° steps and align the Core!");
+    this.hud.setHint("Click C1/C2/C3 (or press F nearby) to rotate crystals in 15° steps and align the Core!");
     this._traceOpticalChain();
   }
 
@@ -113,16 +113,37 @@ export class Level4 extends BaseLevel {
   }
 
   updateStage() {
-    if (this.game.input.wasPressed(TRACKED_KEYS.ACTION_F)) {
-      const px = this.player.x + this.player.w * 0.5;
-      const py = this.player.y + this.player.h * 0.5;
+    // Allow clicking directly on C1/C2/C3 to rotate by 15°
+    if (this.game.input.wasMousePressed(0)) {
+      const mx = this.game.input.mouse.worldX;
+      const my = this.game.input.mouse.worldY;
       for (const c of this.opticalCrystals) {
-        if (Math.hypot(c.x - px, c.y - py) < 160) {
+        if (Math.hypot(c.x - mx, c.y - my) <= 34) {
           c.rotateStep(1);
           if (this.game.audio) this.game.audio.playSfx("laserActivate");
           this._traceOpticalChain();
-          break;
+          return;
         }
+      }
+    }
+
+    // Or press F near a crystal to rotate it by 15°
+    if (this.game.input.wasPressed(TRACKED_KEYS.ACTION_F)) {
+      const px = this.player.x + this.player.w * 0.5;
+      const py = this.player.y + this.player.h * 0.5;
+      let nearest = null;
+      let bestDist = 280;
+      for (const c of this.opticalCrystals) {
+        const d = Math.hypot(c.x - px, c.y - py);
+        if (d < bestDist) {
+          bestDist = d;
+          nearest = c;
+        }
+      }
+      if (nearest) {
+        nearest.rotateStep(1);
+        if (this.game.audio) this.game.audio.playSfx("laserActivate");
+        this._traceOpticalChain();
       }
     }
   }
