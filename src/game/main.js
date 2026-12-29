@@ -1,6 +1,7 @@
 import { Game } from "./Game.js";
 import { GAME_STATES } from "./GameState.js";
 import { SaveManager } from "./SaveManager.js";
+import { AudioManager } from "./AudioManager.js";
 import { LEVELS } from "../levels/LevelData.js";
 import { SkyBackdrop, MainMenu, Tutorial, Settings, Credits, LevelSelect, VictoryScreen, FinalVictoryScreen } from "../ui/index.js";
 
@@ -17,6 +18,7 @@ export function initGame() {
   const game = new Game(canvas);
   game.save = new SaveManager();
   game.save.syncToLevels(LEVELS);
+  game.audio = new AudioManager();
 
   const backdrop = new SkyBackdrop();
 
