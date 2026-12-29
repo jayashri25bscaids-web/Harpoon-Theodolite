@@ -10,6 +10,11 @@ export {
   drawRivet,
   drawBrassGear,
 } from "./Theme.js";
+export { SkyBackdrop } from "./SkyBackdrop.js";
+export { MainMenu } from "./MainMenu.js";
+export { Tutorial } from "./Tutorial.js";
+export { Settings } from "./Settings.js";
+export { Credits } from "./Credits.js";
 
 export function initUI() {
   // UI initialization will go here
