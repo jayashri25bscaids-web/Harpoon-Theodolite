@@ -6,6 +6,7 @@ import { LEVELS } from "../levels/LevelData.js";
 import { Level1 } from "../levels/Level1.js";
 import { Level2 } from "../levels/Level2.js";
 import { Level3 } from "../levels/Level3.js";
+import { Level4 } from "../levels/Level4.js";
 import { SkyBackdrop, MainMenu, Tutorial, Settings, Credits, LevelSelect, VictoryScreen, FinalVictoryScreen } from "../ui/index.js";
 
 /**
@@ -36,6 +37,7 @@ export function initGame() {
     1: new Level1(game, backdrop),
     2: new Level2(game, backdrop),
     3: new Level3(game, backdrop),
+    4: new Level4(game, backdrop),
   };
   let activeLevel = levelMap[1];
 
