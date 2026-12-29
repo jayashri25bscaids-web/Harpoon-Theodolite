@@ -57,17 +57,6 @@ export const LEVELS = [
     bestTime: null,
     seed: 71,
   },
-  {
-    id: 6,
-    number: "06",
-    name: "Crown of Aether",
-    difficulty: "Master",
-    description: "Ascend the high citadel and align the grand beacon.",
-    unlocked: false,
-    stars: 0,
-    bestTime: null,
-    seed: 89,
-  },
 ];
 
 export function formatTime(seconds) {

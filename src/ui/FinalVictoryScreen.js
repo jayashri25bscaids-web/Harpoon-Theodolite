@@ -8,7 +8,7 @@ export class FinalVictoryScreen {
   constructor(game, backdrop) {
     this.game = game;
     this.backdrop = backdrop;
-    this.summary = { totalScore: 0, totalStars: 0, maxStars: 18 };
+    this.summary = { totalScore: 0, totalStars: 0, maxStars: 15 };
     this.menuHovered = false;
     this.menuBtn = { x: 520, y: 560, w: 240, h: 48 };
   }

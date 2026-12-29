@@ -18,7 +18,6 @@ A fantasy-steampunk skyboard survey and grappling expedition built with HTML5 Ca
 3. **03 — Stormwind Crossing**: Directional storm gusts and moving platforms
 4. **04 — Sunken Astrolabe**: `C1–C2–C3–Core` optical crystal chain to awaken dormant bridges
 5. **05 — Cinder Foundry**: Disappearing platforms, expiring anchors, tether limits, and checkpoints
-6. **06 — Crown of Aether**: Final ascent uniting all mechanics to ignite the Sky Whale Beacon
 
 ## Development & Build
 - Start dev server: `npm run dev` (or `python server.py`) at `http://localhost:8000`
