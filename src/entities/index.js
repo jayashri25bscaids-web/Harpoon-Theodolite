@@ -6,6 +6,8 @@ export { Player, PLAYER_ANIMS } from "./Player.js";
 export { Theodolite } from "./Theodolite.js";
 export { Tether, TETHER_STATES } from "./Tether.js";
 export { Winch } from "./Winch.js";
+export { Anchor, ANCHOR_TYPES, validateAnchorPair } from "./Anchor.js";
+export { LaserViaduct } from "./LaserViaduct.js";
 
 export class Entity {
   constructor(x = 0, y = 0) {
