@@ -1,5 +1,6 @@
 import { GameLoop } from "./GameLoop.js";
 import { Camera } from "./Camera.js";
+import { InputManager } from "./InputManager.js";
 import { EntityManager } from "../entities/EntityManager.js";
 import { PALETTE } from "../ui/Theme.js";
 
@@ -27,6 +28,11 @@ export class Game {
       y: logicalHeight * 0.5,
       viewportWidth: logicalWidth,
       viewportHeight: logicalHeight,
+    });
+    this.input = new InputManager(canvas, {
+      logicalWidth,
+      logicalHeight,
+      camera: this.camera,
     });
     this.entities = new EntityManager();
     this.scene = null;
@@ -88,15 +94,18 @@ export class Game {
 
   destroy() {
     this.stop();
+    this.input.destroy();
     window.removeEventListener("resize", this._onResize);
   }
 
   update(dt) {
     this.camera.update(dt);
+    this.input.syncWorldCoords();
     if (this.scene && typeof this.scene.update === "function") {
       this.scene.update(dt, this);
     }
     this.entities.update(dt);
+    this.input.endFrame();
   }
 
   render(alpha) {
