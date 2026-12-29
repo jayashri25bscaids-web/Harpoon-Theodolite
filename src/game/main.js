@@ -1,3 +1,5 @@
+import { Game } from "./Game.js";
+
 /**
  * Entry point for Harpoon Theodolite.
  */
@@ -8,14 +10,9 @@ export function initGame() {
     return;
   }
 
-  const ctx = canvas.getContext("2d");
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-
-  ctx.fillStyle = "#0b0e14";
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-  console.log("Harpoon Theodolite initialized");
+  const game = new Game(canvas);
+  game.start();
+  return game;
 }
 
 window.addEventListener("DOMContentLoaded", initGame);
