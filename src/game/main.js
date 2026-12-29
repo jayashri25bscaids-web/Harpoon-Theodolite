@@ -2,7 +2,7 @@ import { Game } from "./Game.js";
 import { GAME_STATES } from "./GameState.js";
 import { SaveManager } from "./SaveManager.js";
 import { LEVELS } from "../levels/LevelData.js";
-import { SkyBackdrop, MainMenu, Tutorial, Settings, Credits, LevelSelect } from "../ui/index.js";
+import { SkyBackdrop, MainMenu, Tutorial, Settings, Credits, LevelSelect, VictoryScreen, FinalVictoryScreen } from "../ui/index.js";
 
 /**
  * Entry point for Harpoon Theodolite.
@@ -25,13 +25,17 @@ export function initGame() {
   const tutorial = new Tutorial(game, backdrop);
   const settings = new Settings(game, backdrop);
   const credits = new Credits(game, backdrop);
+  const victory = new VictoryScreen(game, backdrop);
+  const finalVictory = new FinalVictoryScreen(game, backdrop);
 
   game.state
     .register(GAME_STATES.MENU, mainMenu)
     .register(GAME_STATES.LEVEL_SELECTION, levelSelect)
     .register(GAME_STATES.TUTORIAL, tutorial)
     .register(GAME_STATES.SETTINGS, settings)
-    .register(GAME_STATES.CREDITS, credits);
+    .register(GAME_STATES.CREDITS, credits)
+    .register(GAME_STATES.VICTORY, victory)
+    .register(GAME_STATES.FINAL_VICTORY, finalVictory);
 
   game.state.transition(GAME_STATES.MENU);
   game.start();
