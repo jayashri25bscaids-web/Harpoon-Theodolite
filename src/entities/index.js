@@ -3,6 +3,7 @@
  */
 export { EntityManager } from "./EntityManager.js";
 export { Player, PLAYER_ANIMS } from "./Player.js";
+export { Theodolite } from "./Theodolite.js";
 
 export class Entity {
   constructor(x = 0, y = 0) {
